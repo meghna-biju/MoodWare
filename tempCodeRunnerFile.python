@@ -1,0 +1,61 @@
+import matplotlib.pyplot as plt
+
+# Dummy data
+emotions = ['Happy', 'Sad', 'Angry', 'Neutral']
+emotion_counts = [15, 5, 3, 10]
+
+brightness_levels = [100, 30, 0, 50, 80]
+brightness_times = ['00:00', '00:10', '00:20', '00:30', '00:40']
+
+volume_per_emotion = {
+    'Happy': 80,
+    'Sad': 30,
+    'Angry': 0,
+    'Neutral': 50
+}
+
+themes = ['Light Mode', 'Dark Mode']
+theme_counts = [20, 13]
+
+# Plot 1: Emotion Detection Frequency
+plt.figure(figsize=(10, 6))
+plt.bar(emotions, emotion_counts, color='skyblue')
+plt.title('Emotion Detection Frequency')
+plt.xlabel('Emotion')
+plt.ylabel('Number of Detections')
+plt.grid(axis='y')
+plt.tight_layout()
+plt.savefig("/mnt/data/emotion_detection_frequency.png")
+plt.close()
+
+# Plot 2: Brightness Adjustment Over Time
+plt.figure(figsize=(10, 6))
+plt.plot(brightness_times, brightness_levels, marker='o', color='orange')
+plt.title('Brightness Adjustment Over Time')
+plt.xlabel('Time')
+plt.ylabel('Brightness Level (%)')
+plt.grid(True)
+plt.tight_layout()
+plt.savefig("/mnt/data/brightness_over_time.png")
+plt.close()
+
+# Plot 3: Volume Level vs Emotion
+plt.figure(figsize=(10, 6))
+plt.bar(volume_per_emotion.keys(), volume_per_emotion.values(), color='lightgreen')
+plt.title('Volume Level for Each Emotion')
+plt.xlabel('Emotion')
+plt.ylabel('Volume Level (%)')
+plt.grid(axis='y')
+plt.tight_layout()
+plt.savefig("/mnt/data/volume_per_emotion.png")
+plt.close()
+
+# Plot 4: Theme Switching Frequency
+plt.figure(figsize=(6, 6))
+plt.pie(theme_counts, labels=themes, autopct='%1.1f%%', colors=['#f0e68c', '#708090'])
+plt.title('Theme Switching Frequency')
+plt.tight_layout()
+plt.savefig("/mnt/data/theme_switching_frequency.png")
+plt.close()
+
+"/mnt/data/emotion_detection_frequency.png", "/mnt/data/brightness_over_time.png", "/mnt/data/volume_per_emotion.png", "/mnt/data/theme_switching_frequency.png"
